@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ER – خدمات البرمجة والتويكات الاحترافية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+/* ════════════════════════════════
+   ER Website — style.css
+   Steel Black Dark Theme
+════════════════════════════════ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Variables ── */
+:root {
+  --blk:    #030507;
+  --blk2:   #080b10;
+  --blk3:   #0d1018;
+  --steel:  #1a1f2e;
+  --chrome: #c8cdd8;
+  --silver: #8a95a8;
+  --gold:   #c9a84c;
+  --glow:   #4a9eff;
+  --text:   #dde3ef;
+  --text2:  #6a7590;
+  --border: rgba(200, 205, 216, 0.07);
+  --brite:  rgba(200, 205, 216, 0.14);
+  --font:   'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
+  --mono:   'Rajdhani', 'Trebuchet MS', sans-serif;
+  --disp:   'Bebas Neue', 'Arial Black', 'Impact', sans-serif;
+  --nav-h:  66px;
+  --ease:   cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ── Base ── */
+body {
+  background: var(--blk);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font); cursor: none; border: none; outline: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--blk2); }
+::-webkit-scrollbar-thumb { background: var(--chrome); border-radius: 99px; }
+
+/* ── Custom Cursor ── */
+#cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--chrome);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: background .2s;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 205, 216, 0.45);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width .2s, height .2s, border-color .2s;
+}
+
+/* ── Background Layers ── */
+.steel-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 60% 20%, rgba(74,158,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 50%),
+    linear-gradient(160deg, #030507 0%, #06080f 40%, #030507 100%);
+}
+
+.scanlines {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.18) 4px
+  );
+  opacity: .35;
+}
+
+.noise {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Navbar ── */
+nav {
+  position: fixed; top: 0; inset-inline: 0; z-index: 200;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(3,5,7,0.88);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+nav::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.25), transparent);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.logo-er {
+  font-family: var(--disp);
+  font-size: 2rem; letter-spacing: 4px;
+  background: linear-gradient(135deg, #fff 0%, var(--chrome) 50%, #888 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(200,205,216,0.3));
+}
+.logo-sep { width: 1px; height: 28px; background: var(--border); }
+.logo-sub { font-size: .72rem; color: var(--text2); font-weight: 600; letter-spacing: .5px; line-height: 1.4; }
+
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  padding: 8px 15px; border-radius: 6px;
+  font-size: .82rem; font-weight: 700; color: var(--text2);
+  letter-spacing: .3px;
+  transition: color .25s, background .25s;
+  position: relative;
+}
+.nav-links a.active,
+.nav-links a:hover { color: var(--chrome); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 1.5px; border-radius: 99px; background: var(--chrome);
+}
+
+.nav-end { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: transparent; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); font-size: .9rem;
+  transition: all .22s;
+}
+.icon-btn:hover { border-color: var(--brite); color: var(--chrome); }
+.hamburger { display: none; }
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+    position: fixed; top: var(--nav-h); inset-inline: 0;
+    background: rgba(3,5,7,.97);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column; padding: 20px; gap: 4px; z-index: 199;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { width: 100%; text-align: center; padding: 13px; }
+  .hamburger { display: flex; }
+}
+
+/* ── Pages ── */
+.page { display: none; padding-top: var(--nav-h); min-height: 100vh; position: relative; z-index: 1; }
+.page.active { display: block; }
+
+/* ── Hero Scene ── */
+.hero-scene {
+  position: relative; min-height: 92vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; perspective: 900px;
+}
+.hero-line {
+  position: absolute; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.08), transparent);
+  height: 1px; width: 100%;
+}
+.hero-line:nth-child(1) { top: 20%; }
+.hero-line:nth-child(2) { top: 50%; }
+.hero-line:nth-child(3) { top: 80%; }
+
+.hero-bg-text {
+  position: absolute;
+  font-family: var(--disp);
+  font-size: clamp(160px, 28vw, 320px);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,205,216,0.04);
+  letter-spacing: 30px;
+  user-select: none; pointer-events: none;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  white-space: nowrap;
+}
+
+#layer-deep, #layer-mid {
+  position: absolute; inset: 0;
+  pointer-events: none; will-change: transform;
+}
+
+.corner { position: absolute; width: 60px; height: 60px; pointer-events: none; }
+.corner::before, .corner::after { content: ''; position: absolute; background: rgba(200,205,216,0.25); }
+.corner.tl { top: 40px; right: 40px; }
+.corner.br { bottom: 40px; left: 40px; }
+.corner.tl::before { top: 0; right: 0; width: 1px; height: 30px; }
+.corner.tl::after  { top: 0; right: 0; width: 30px; height: 1px; }
+.corner.br::before { bottom: 0; left: 0; width: 1px; height: 30px; }
+.corner.br::after  { bottom: 0; left: 0; width: 30px; height: 1px; }
+
+.hero-content { position: relative; z-index: 10; text-align: center; padding: 0 20px; will-change: transform; }
+
+.orb-float { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(60px); }
+.orb1 { width: 300px; height: 300px; background: rgba(74,158,255,0.05); top: 10%; left: 5%; }
+.orb2 { width: 250px; height: 250px; background: rgba(201,168,76,0.04); bottom: 10%; right: 5%; }
+
+.cert-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 16px; border-radius: 4px;
+  background: rgba(200,205,216,0.05); border: 1px solid rgba(200,205,216,0.12);
+  font-size: .7rem; font-family: var(--mono); color: var(--silver); letter-spacing: 2px;
+  margin-bottom: 30px;
+  animation: fadeUp .8s var(--ease) both;
+}
+.cert-chip span { color: var(--chrome); font-weight: 700; }
+
+.hero-brand {
+  font-family: var(--disp);
+  font-size: clamp(80px, 14vw, 170px);
+  letter-spacing: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #d0d5e0 30%, #8a95a8 60%, #4a5160 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(200,205,216,0.12));
+  line-height: 1; margin-bottom: 10px;
+  animation: fadeUp .8s .1s var(--ease) both;
+}
+
+.hero-sub-title {
+  font-size: clamp(.85rem, 2vw, 1.1rem);
+  color: var(--silver); font-weight: 600; letter-spacing: 4px;
+  font-family: var(--mono); text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fadeUp .8s .2s var(--ease) both;
+}
+
+.hero-desc {
+  font-size: clamp(.88rem, 1.6vw, .95rem);
+  color: var(--text2); max-width: 500px; margin: 0 auto 40px; line-height: 1.8;
+  animation: fadeUp .8s .3s var(--ease) both;
+}
+
+.hero-btns {
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp .8s .4s var(--ease) both;
+}
+
+/* ── Chrome Divider ── */
+.chrome-div {
+  height: 1px; margin: 0 5%;
+  background: linear-gradient(90deg, transparent, var(--brite), rgba(200,205,216,0.05), transparent);
+}
+
+/* ── Stats ── */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  margin: 50px 5% 0;
+  border-radius: 4px;
+  background: rgba(8,11,16,0.8);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  position: relative; z-index: 2;
+}
+.stats::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.2), transparent);
+}
+.stat {
+  padding: 28px 16px; text-align: center;
+  border-inline-end: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.stat::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--chrome), transparent);
+  transform: scaleX(0); transition: transform .4s var(--ease);
+}
+.stat:hover { background: rgba(200,205,216,0.03); }
+.stat:hover::after { transform: scaleX(1); }
+.stat:last-child { border-inline-end: none; }
+.stat-n {
+  font-family: var(--disp); font-size: 2.6rem; letter-spacing: 2px;
+  background: linear-gradient(135deg, #fff, var(--chrome));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.stat-l { font-size: .7rem; color: var(--text2); margin-top: 4px; letter-spacing: .5px; }
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-inline-end: none; }
+  .stat:nth-child(3) { border-bottom: 1px solid var(--border); }
+}
+
+/* ── Section ── */
+.section { padding: 80px 5%; position: relative; z-index: 2; }
+.s-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: 3px;
+  color: var(--silver); text-transform: uppercase; margin-bottom: 16px;
+}
+.s-tag::before { content: ''; width: 24px; height: 1px; background: var(--chrome); }
+.s-title {
+  font-family: var(--disp);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, #e8eaf0 0%, #8a95a8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 8px;
+}
+.s-sub { font-size: .88rem; color: var(--text2); line-height: 1.7; }
+
+/* ── Products Grid ── */
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 4px;
+  overflow: hidden; margin-top: 50px;
+}
+.pcard {
+  background: var(--blk2); padding: 32px 28px;
+  position: relative; overflow: hidden;
+  transition: background .3s, transform .25s var(--ease);
+  transform-style: preserve-3d;
+}
+.pcard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.15), transparent);
+  transform: scaleX(0); transition: transform .5s var(--ease);
+}
+.pcard:hover { background: rgba(13,16,24,1); }
+.pcard:hover::before { transform: scaleX(1); }
+
+.pcard-num {
+  font-family: var(--disp); font-size: 3rem; letter-spacing: 2px;
+  color: rgba(200,205,216,0.06);
+  position: absolute; top: 16px; left: 20px;
+  transition: color .3s;
+}
+.pcard:hover .pcard-num { color: rgba(200,205,216,0.1); }
+.pcard-cat {
+  display: inline-block; padding: 3px 10px; border-radius: 2px;
+  font-family: var(--mono); font-size: .65rem; letter-spacing: 2px;
+  color: var(--silver); border: 1px solid var(--border);
+  margin-bottom: 14px; text-transform: uppercase;
+}
+.pcard-name { font-size: 1.1rem; font-weight: 800; color: var(--chrome); margin-bottom: 10px; line-height: 1.4; }
+.pcard-desc { font-size: .82rem; color: var(--text2); line-height: 1.8; margin-bottom: 24px; }
+.pcard-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-top: 1px solid var(--border); padding-top: 18px;
+}
+.pcard-price { font-family: var(--mono); font-size: .95rem; font-weight: 700; color: var(--chrome); letter-spacing: 1px; }
+.pcard-price small { display: block; font-size: .65rem; color: var(--text2); letter-spacing: 1px; margin-top: 2px; }
+
+/* ── Buttons ── */
+.btn-steel {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 26px; border-radius: 3px;
+  background: linear-gradient(135deg, rgba(200,205,216,0.12), rgba(200,205,216,0.06));
+  border: 1px solid rgba(200,205,216,0.18);
+  color: var(--chrome); font-size: .82rem; font-weight: 700; letter-spacing: .5px;
+  position: relative; overflow: hidden;
+  transition: all .3s var(--ease);
+}
+.btn-steel:hover {
+  border-color: rgba(200,205,216,0.4);
+  box-shadow: 0 0 20px rgba(200,205,216,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 3px;
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.25);
+  color: #4ddb80; font-size: .78rem; font-weight: 700; letter-spacing: .3px;
+  transition: all .25s var(--ease);
+}
+.btn-wa:hover {
+  background: rgba(37,211,102,0.18); border-color: rgba(37,211,102,0.45);
+  box-shadow: 0 0 18px rgba(37,211,102,0.15); transform: translateY(-1px);
+}
+
+.btn-primary-steel {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 3px;
+  background: var(--chrome); color: var(--blk);
+  font-size: .88rem; font-weight: 800; letter-spacing: 1px;
+  transition: all .3s var(--ease);
+  box-shadow: 0 4px 20px rgba(200,205,216,0.15);
+}
+.btn-primary-steel:hover {
+  background: #fff; transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200,205,216,0.25);
+}
+
+/* ── Services List ── */
+.svc-list { display: flex; flex-direction: column; gap: 1px; margin-top: 40px; }
+.svc-row {
+  background: var(--blk2); border: 1px solid var(--border);
+  padding: 28px 32px;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+  transition: background .3s, border-color .3s;
+  animation: fadeUp .4s var(--ease) both;
+}
+.svc-row::before {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(200,205,216,0.2), transparent);
+  transform: scaleY(0); transition: transform .4s var(--ease);
+}
+.svc-row:hover { background: rgba(13,16,24,1); border-color: var(--brite); }
+.svc-row:hover::before { transform: scaleY(1); }
+.svc-idx { font-family: var(--disp); font-size: 2.4rem; letter-spacing: 2px; color: rgba(200,205,216,0.1); min-width: 50px; }
+.svc-info { flex: 1; min-width: 200px; }
+.svc-name { font-size: 1rem; font-weight: 800; color: var(--chrome); margin-bottom: 6px; }
+.svc-desc { font-size: .82rem; color: var(--text2); line-height: 1.7; }
+.svc-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.svc-price { font-family: var(--mono); font-size: .9rem; font-weight: 700; color: var(--silver); letter-spacing: 1px; white-space: nowrap; }
+
+/* ── Auth ── */
+.auth-wrap {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.auth-card {
+  width: 100%; max-width: 420px;
+  background: rgba(8,11,16,0.95); border: 1px solid var(--border); border-radius: 4px;
+  padding: 42px 36px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  animation: fadeUp .5s var(--ease) both;
+}
+.auth-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.3), transparent);
+}
+.auth-logo { text-align: center; margin-bottom: 32px; }
+.auth-logo .lg {
+  font-family: var(--disp); font-size: 3rem; letter-spacing: 8px;
+  background: linear-gradient(135deg, #fff, var(--chrome), #666);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.auth-logo p { font-size: .75rem; color: var(--text2); letter-spacing: 2px; margin-top: 4px; font-family: var(--mono); }
+
+.auth-tabs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
+  margin-bottom: 28px;
+}
+.auth-tab { padding: 11px; background: transparent; font-size: .82rem; font-weight: 700; color: var(--text2); letter-spacing: .3px; transition: all .25s; }
+.auth-tab.active { background: rgba(200,205,216,0.1); color: var(--chrome); }
+
+.f-group { margin-bottom: 18px; }
+.f-label { display: block; font-size: .75rem; font-weight: 700; color: var(--silver); margin-bottom: 7px; letter-spacing: .5px; font-family: var(--mono); }
+.f-input {
+  width: 100%; padding: 12px 16px; border-radius: 3px;
+  background: rgba(200,205,216,0.04); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font); font-size: .9rem;
+  direction: ltr; text-align: right;
+  transition: border-color .25s, box-shadow .25s;
+}
+.f-input:focus { outline: none; border-color: rgba(200,205,216,0.3); box-shadow: 0 0 0 3px rgba(200,205,216,0.05); }
+.f-input::placeholder { color: var(--text2); opacity: .5; }
+
+.btn-full { width: 100%; padding: 13px; font-size: .9rem; font-weight: 800; border-radius: 3px; letter-spacing: 1px; }
+
+.otp-wrap { display: none; animation: fadeUp .4s var(--ease) both; }
+.otp-wrap.show { display: block; }
+.otp-info { font-size: .8rem; color: var(--text2); text-align: center; margin-bottom: 20px; line-height: 1.6; }
+.otp-info strong { color: var(--chrome); font-family: var(--mono); }
+.otp-inputs { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; direction: ltr; }
+.otp-d {
+  width: 50px; height: 54px; text-align: center;
+  font-family: var(--disp); font-size: 1.6rem; letter-spacing: 2px;
+  background: rgba(200,205,216,0.04); border: 1px solid var(--border); border-radius: 3px;
+  color: var(--chrome); transition: border-color .25s;
+}
+.otp-d:focus { outline: none; border-color: rgba(200,205,216,0.3); }
+
+/* ── Dashboard ── */
+.dash { padding: 44px 5%; animation: fadeIn .4s ease; }
+.dash-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  margin-bottom: 40px; padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.dash-head h2 {
+  font-family: var(--disp); font-size: 2rem; letter-spacing: 4px;
+  background: linear-gradient(135deg, #fff, var(--chrome));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.dash-head p { font-size: .82rem; color: var(--text2); margin-top: 4px; }
+.dash-ph {
+  padding: 8px 18px; border-radius: 3px;
+  background: rgba(200,205,216,0.05); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: .88rem; color: var(--chrome); direction: ltr;
+}
+.dash-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
+  margin-bottom: 36px;
+}
+.dc { background: var(--blk2); padding: 24px; text-align: center; }
+.dc-l { font-size: .72rem; color: var(--text2); letter-spacing: 1px; margin-bottom: 8px; font-family: var(--mono); text-transform: uppercase; }
+.dc-v {
+  font-family: var(--disp); font-size: 2.4rem;
+  background: linear-gradient(135deg, #fff, var(--chrome));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: 2px;
+}
+.ord-empty { border: 1px dashed rgba(200,205,216,0.1); border-radius: 3px; padding: 60px 20px; text-align: center; }
+.ord-empty svg { opacity: .15; margin-bottom: 14px; }
+.ord-empty p { color: var(--text2); font-size: .88rem; }
+.ord-h { font-family: var(--mono); font-size: .75rem; letter-spacing: 2px; color: var(--silver); text-transform: uppercase; margin-bottom: 18px; }
+
+/* ── Contact ── */
+.contact-wrap {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 20px;
+}
+.contact-card {
+  width: 100%; max-width: 520px;
+  background: rgba(8,11,16,0.95); border: 1px solid var(--border); border-radius: 4px;
+  padding: 56px 44px; text-align: center;
+  position: relative; overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+  animation: fadeUp .5s var(--ease) both;
+}
+.contact-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.35), transparent);
+}
+.contact-icon-wrap {
+  width: 76px; height: 76px; border-radius: 4px;
+  background: rgba(37,211,102,0.07); border: 1px solid rgba(37,211,102,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 26px; font-size: 1.8rem;
+  box-shadow: 0 0 30px rgba(37,211,102,0.07);
+}
+.contact-title {
+  font-family: var(--disp); font-size: 2.4rem; letter-spacing: 4px;
+  background: linear-gradient(135deg, #fff, var(--chrome));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 12px;
+}
+.contact-sub { font-size: .88rem; color: var(--text2); line-height: 1.8; margin-bottom: 34px; }
+.contact-num {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 28px; border-radius: 3px;
+  background: rgba(200,205,216,0.05); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 1.3rem; font-weight: 700; color: var(--chrome);
+  direction: ltr; margin-bottom: 28px; letter-spacing: 1px;
+}
+.btn-wa-lg {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 40px; border-radius: 3px;
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.25);
+  color: #4ddb80; font-size: .95rem; font-weight: 800; letter-spacing: .5px;
+  transition: all .3s var(--ease);
+  box-shadow: 0 4px 20px rgba(37,211,102,0.08);
+}
+.btn-wa-lg:hover {
+  background: rgba(37,211,102,0.18); border-color: rgba(37,211,102,0.5);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.18); transform: translateY(-2px);
+}
+.contact-note {
+  margin-top: 28px; padding: 14px 20px; border-radius: 3px;
+  background: rgba(200,205,216,0.03); border: 1px solid var(--border);
+  font-size: .78rem; color: var(--text2); line-height: 1.8;
+}
+
+/* ── Footer ── */
+footer {
+  position: relative; z-index: 2;
+  border-top: 1px solid var(--border);
+  padding: 28px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  background: rgba(3,5,7,0.9);
+}
+footer::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,205,216,0.2), transparent);
+}
+.f-logo {
+  font-family: var(--disp); font-size: 1.3rem; letter-spacing: 4px;
+  background: linear-gradient(135deg, #fff, var(--chrome));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.f-copy { font-size: .72rem; color: var(--text2); font-family: var(--mono); letter-spacing: .5px; }
+.f-cert { font-size: .72rem; color: var(--text2); font-family: var(--mono); }
+.f-cert span { color: var(--chrome); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--blk3); border: 1px solid var(--border); border-radius: 4px;
+  padding: 12px 26px; font-size: .85rem; font-weight: 700;
+  z-index: 9999;
+  transition: transform .3s var(--ease), opacity .3s;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--mono); letter-spacing: .5px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.ok  { border-color: rgba(200,205,216,0.25); color: var(--chrome); }
+.toast.err { border-color: rgba(220,60,60,0.3); color: #e06060; }
+
+/* ── Keyframes ── */
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="steel-bg"></div>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-er">ER</div>
+      <div class="logo-sep"></div>
+      <div class="logo-sub">خدمات رقمية<br/>احترافية</div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="active" onclick="go('home',this)">الرئيسية</a>
+      <a href="#" onclick="go('services',this)">الخدمات</a>
+      <a href="#" onclick="go('login',this)" id="authLink">تسجيل الدخول</a>
+      <a href="#" onclick="go('contact',this)">تواصل</a>
+    </div>
+    <div class="nav-end">
+      <button class="icon-btn hamburger" onclick="toggleMenu()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <section class="hero-scene" id="heroScene">
+      <div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div>
+      <div class="hero-bg-text">ER</div>
+      <div class="orb-float orb1"></div>
+      <div class="orb-float orb2"></div>
+      <div class="corner tl"></div>
+      <div class="corner br"></div>
+      <div id="layer-deep">
+        <div style="position:absolute;top:15%;right:8%;width:1px;height:120px;background:linear-gradient(180deg,transparent,rgba(200,205,216,0.08),transparent);"></div>
+        <div style="position:absolute;bottom:20%;left:6%;width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,205,216,0.08),transparent);"></div>
+        <div style="position:absolute;top:35%;left:12%;font-family:'Rajdhani';font-size:.65rem;color:rgba(200,205,216,0.1);letter-spacing:3px;">SYSTEM ONLINE</div>
+        <div style="position:absolute;bottom:30%;right:10%;font-family:'Rajdhani';font-size:.65rem;color:rgba(200,205,216,0.1);letter-spacing:3px;">FL-969681041</div>
+      </div>
+      <div id="layer-mid">
+        <div style="position:absolute;top:25%;left:5%;width:48px;height:48px;border:1px solid rgba(200,205,216,0.06);border-radius:50%;"></div>
+        <div style="position:absolute;bottom:25%;right:7%;width:32px;height:32px;border:1px solid rgba(200,205,216,0.06);transform:rotate(45deg);"></div>
+      </div>
+      <div class="hero-content" id="heroContent">
+        <div class="cert-chip">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          رقم الشهادة:&nbsp;<span>FL-969681041</span>
+        </div>
+        <div class="hero-brand">ER</div>
+        <div class="hero-sub-title">خدمات البرمجة · التويكات · التطوير</div>
+        <p class="hero-desc">حلول برمجية ذكية واحترافية — من تويكات الأداء إلى تطوير المواقع والتطبيقات</p>
+        <div class="hero-btns">
+          <button class="btn-primary-steel" onclick="go('services',null)">استعرض الخدمات</button>
+          <button class="btn-steel" onclick="go('contact',null)">تواصل معنا</button>
+        </div>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">50+</div><div class="stat-l">عميل راضٍ</div></div>
+      <div class="stat"><div class="stat-n">30+</div><div class="stat-l">مشروع مكتمل</div></div>
+      <div class="stat"><div class="stat-n">05</div><div class="stat-l">خدمات متخصصة</div></div>
+      <div class="stat"><div class="stat-n">24H</div><div class="stat-l">دعم مستمر</div></div>
+    </div>
+    <section class="section">
+      <div class="s-tag">المنتجات</div>
+      <div class="s-title">خدماتنا</div>
+      <p class="s-sub">اضغط "اطلب عبر واتساب" وسنرد فوراً</p>
+      <div class="products-grid" id="homeProd"></div>
+    </section>
+    <div class="chrome-div"></div>
+    <section class="section">
+      <div class="s-tag">لماذا ER</div>
+      <div class="s-title">مميزاتنا</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:40px;">
+        <div class="pcard" style="padding:28px;"><div style="font-size:1.4rem;margin-bottom:14px;">⚡</div><div class="pcard-name">تسليم سريع</div><div class="pcard-desc">نلتزم بالمواعيد ونضمن تسليم مشروعك في أقصر وقت</div></div>
+        <div class="pcard" style="padding:28px;"><div style="font-size:1.4rem;margin-bottom:14px;">🔒</div><div class="pcard-name">أمان تام</div><div class="pcard-desc">بياناتك محمية بالكامل ولن تُشارك مع أي طرف</div></div>
+        <div class="pcard" style="padding:28px;"><div style="font-size:1.4rem;margin-bottom:14px;">🎯</div><div class="pcard-name">جودة مضمونة</div><div class="pcard-desc">كل خدمة تمر بمراحل اختبار دقيقة قبل التسليم</div></div>
+        <div class="pcard" style="padding:28px;"><div style="font-size:1.4rem;margin-bottom:14px;">💬</div><div class="pcard-name">دعم 24/7</div><div class="pcard-desc">متاحون دائماً للإجابة على استفساراتك</div></div>
+      </div>
+    </section>
+    <footer>
+      <div class="f-logo">ER</div>
+      <div class="f-copy">© 2025 ER — ALL RIGHTS RESERVED</div>
+      <div class="f-cert">CERT: <span>FL-969681041</span></div>
+    </footer>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="page" id="page-services">
+    <section class="section">
+      <div class="s-tag">قائمة الخدمات</div>
+      <div class="s-title">جميع الخدمات</div>
+      <p class="s-sub">تواصل معنا لأي خدمة وسيتم الرد فوراً</p>
+      <div class="svc-list" id="svcList"></div>
+    </section>
+    <footer><div class="f-logo">ER</div><div class="f-copy">© 2025 ER</div><div class="f-cert">CERT: <span>FL-969681041</span></div></footer>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="page" id="page-login">
+    <div class="auth-wrap">
+      <div class="auth-card" id="authCard">
+        <div class="auth-logo"><div class="lg">ER</div><p>DIGITAL SERVICES PORTAL</p></div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchTab('login')">دخول</button>
+          <button class="auth-tab" onclick="switchTab('register')">تسجيل</button>
+        </div>
+        <div id="phoneStep">
+          <div class="f-group">
+            <label class="f-label">رقم الجوال</label>
+            <input class="f-input" type="tel" id="phoneIn" placeholder="05XXXXXXXX" maxlength="10"/>
+          </div>
+          <button class="btn-primary-steel btn-full" onclick="sendOTP()">إرسال رمز التحقق</button>
+        </div>
+        <div class="otp-wrap" id="otpStep">
+          <p class="otp-info">أدخل الرمز المُرسل إلى <strong id="otpPh"></strong></p>
+          <div class="otp-inputs">
+            <input type="text" class="otp-d" maxlength="1" oninput="nxt(this,0)" id="d0"/>
+            <input type="text" class="otp-d" maxlength="1" oninput="nxt(this,1)" id="d1"/>
+            <input type="text" class="otp-d" maxlength="1" oninput="nxt(this,2)" id="d2"/>
+            <input type="text" class="otp-d" maxlength="1" oninput="nxt(this,3)" id="d3"/>
+          </div>
+          <button class="btn-primary-steel btn-full" onclick="verifyOTP()">تحقق والدخول</button>
+          <p style="text-align:center;margin-top:14px;font-size:.78rem;color:var(--text2);">لم تستلم؟ <a href="#" style="color:var(--chrome)" onclick="resend()">إعادة الإرسال</a></p>
+        </div>
+      </div>
+      <div style="width:100%;display:none" id="dashWrap">
+        <div class="dash">
+          <div class="dash-head">
+            <div><h2>WELCOME</h2><p>لوحة التحكم الشخصية</p></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <div class="dash-ph" id="dashPh"></div>
+              <button class="btn-steel" style="padding:9px 18px;font-size:.78rem;" onclick="logout()">خروج</button>
+            </div>
+          </div>
+          <div class="dash-stats">
+            <div class="dc"><div class="dc-l">إجمالي الطلبات</div><div class="dc-v">00</div></div>
+            <div class="dc"><div class="dc-l">منجزة</div><div class="dc-v">00</div></div>
+            <div class="dc"><div class="dc-l">قيد التنفيذ</div><div class="dc-v">00</div></div>
+          </div>
+          <div class="ord-h">سجل الطلبات</div>
+          <div class="ord-empty">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            <p>لا توجد طلبات — اطلب إحدى خدماتنا عبر واتساب</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="page-contact">
+    <div class="contact-wrap">
+      <div class="contact-card">
+        <div class="contact-icon-wrap">💬</div>
+        <div class="contact-title">تواصل معنا</div>
+        <p class="contact-sub">تواصل معنا مباشرة عبر واتساب وسنرد عليك في أقرب وقت ممكن</p>
+        <div class="contact-num">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          0569529224
+        </div>
+        <br/>
+        <button class="btn-wa-lg" onclick="openWA('مرحباً، أريد الاستفسار عن خدماتكم')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          ابدأ المحادثة الآن
+        </button>
+        <div class="contact-note">⏰ متاح يومياً من الساعة 8 صباحاً حتى 12 منتصف الليل<br/>نستقبل جميع الطلبات عبر واتساب فقط</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+/* ════════════════════════════════
+   ER Website — script.js
+════════════════════════════════ */
+
+/* ── Custom Cursor ── */
+const dot  = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top  = my + 'px';
+});
+
+(function animCursor() {
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+
+/* ── 3D Mouse Parallax ── */
+const heroContent = document.getElementById('heroContent');
+const layerDeep   = document.getElementById('layer-deep');
+const layerMid    = document.getElementById('layer-mid');
+const heroScene   = document.getElementById('heroScene');
+let hx = 0, hy = 0, thx = 0, thy = 0;
+
+document.addEventListener('mousemove', e => {
+  if (!document.getElementById('page-home').classList.contains('active')) return;
+  const r = heroScene.getBoundingClientRect();
+  thx = (e.clientX - (r.left + r.width  / 2)) / (r.width  / 2);
+  thy = (e.clientY - (r.top  + r.height / 2)) / (r.height / 2);
+});
+
+(function animParallax() {
+  hx += (thx - hx) * 0.055;
+  hy += (thy - hy) * 0.055;
+  layerDeep.style.transform    = `translate(${hx * -24}px, ${hy * -15}px)`;
+  layerMid.style.transform     = `translate(${hx * -13}px, ${hy * -9}px)`;
+  heroContent.style.transform  = `perspective(900px) rotateY(${hx * 3.5}deg) rotateX(${-hy * 2.5}deg) translate(${hx * 5}px, ${hy * 5}px)`;
+  requestAnimationFrame(animParallax);
+})();
+
+/* ── Card 3D Tilt ── */
+function initTilt() {
+  document.querySelectorAll('.pcard').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r  = card.getBoundingClientRect();
+      const cx = (e.clientX - r.left) / r.width  - 0.5;
+      const cy = (e.clientY - r.top)  / r.height - 0.5;
+      card.style.transform = `perspective(600px) rotateY(${cx * 10}deg) rotateX(${-cy * 8}deg) translateZ(8px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(600px) rotateY(0) rotateX(0) translateZ(0)';
+    });
+  });
+}
+
+/* ── Products Data ── */
+const WA_NUMBER = '966569529224';
+
+const PRODUCTS = [
+  {
+    id: 1, cat: 'TWEAKS',
+    name: 'Fortnite FPS Boost Tweak',
+    ar:   'تويك رفع FPS لفورتنايت',
+    desc: 'تويك متقدم لتحسين أداء فورتنايت بشكل ملحوظ، يرفع معدل الإطارات ويقلل التأخير بشكل درامي',
+    price: 'على حسب الطلب'
+  },
+  {
+    id: 2, cat: 'TWEAKS',
+    name: 'Advanced PC Optimization',
+    ar:   'تحسين الحاسب المتقدم',
+    desc: 'حزمة شاملة لتحسين أداء الحاسب الشخصي، تنظيف الذاكرة وتسريع بدء التشغيل والاستجابة',
+    price: 'على حسب الطلب'
+  },
+  {
+    id: 3, cat: 'WEB DEV',
+    name: 'Custom Website Development',
+    ar:   'تطوير موقع ويب مخصص',
+    desc: 'تصميم وبرمجة مواقع احترافية متجاوبة بأحدث التقنيات وأعلى معايير الجودة',
+    price: 'على حسب الطلب'
+  },
+  {
+    id: 4, cat: 'APP DEV',
+    name: 'Mobile App Development',
+    ar:   'تطوير تطبيق جوال',
+    desc: 'برمجة تطبيقات موبايل لنظامي iOS وAndroid بتصميم عصري وأداء سلس عالٍ',
+    price: 'على حسب الطلب'
+  },
+  {
+    id: 5, cat: 'PRIVATE',
+    name: 'Private Programming Service',
+    ar:   'خدمة برمجة خاصة',
+    desc: 'حلول برمجية مخصصة لأي فكرة — أتمتة، بوتات، برامج خاصة، أو أي متطلب تقني',
+    price: 'على حسب الطلب'
+  }
+];
+
+/* ── WhatsApp ── */
+function openWA(msg) {
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function orderWA(productName) {
+  openWA(`السلام عليكم، أريد طلب خدمة (${productName}) من موقع ER`);
+}
+
+/* ── WA Button HTML ── */
+function waBtnHTML(p) {
+  return `<button class="btn-wa" onclick="orderWA('${p.name}')">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    اطلب عبر واتساب
+  </button>`;
+}
+
+/* ── Render Home Products ── */
+function renderHome() {
+  document.getElementById('homeProd').innerHTML = PRODUCTS.map((p, i) => `
+    <div class="pcard" style="animation-delay:${i * 0.07}s">
+      <div class="pcard-num">0${i + 1}</div>
+      <div class="pcard-cat">${p.cat}</div>
+      <div class="pcard-name">${p.ar}</div>
+      <div class="pcard-desc">${p.desc}</div>
+      <div class="pcard-footer">
+        <div class="pcard-price">${p.price}<small>${p.name}</small></div>
+        ${waBtnHTML(p)}
+      </div>
+    </div>`).join('');
+  initTilt();
+}
+
+/* ── Render Services ── */
+function renderServices() {
+  document.getElementById('svcList').innerHTML = PRODUCTS.map((p, i) => `
+    <div class="svc-row" style="animation-delay:${i * 0.06}s">
+      <div class="svc-idx">0${i + 1}</div>
+      <div class="svc-info">
+        <div class="svc-name">${p.ar}</div>
+        <div class="svc-desc">${p.desc}</div>
+      </div>
+      <div class="svc-actions">
+        <div class="svc-price">${p.price}</div>
+        ${waBtnHTML(p)}
+      </div>
+    </div>`).join('');
+}
+
+renderHome();
+renderServices();
+
+/* ── Navigation ── */
+function go(page, link) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (link) link.classList.add('active');
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo(0, 0);
+  if (page === 'home' || page === 'services') setTimeout(initTilt, 100);
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ── Auth / OTP ── */
+let currentOTP = '', currentPhone = '';
+
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((btn, i) => {
+    btn.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+  });
+}
+
+function sendOTP() {
+  const val = document.getElementById('phoneIn').value.trim();
+  if (!/^05\d{8}$/.test(val)) {
+    toast('رقم غير صحيح — ادخل 05XXXXXXXX', 'err');
+    return;
+  }
+  currentPhone = val;
+  currentOTP   = String(Math.floor(1000 + Math.random() * 9000));
+  document.getElementById('phoneStep').style.display = 'none';
+  document.getElementById('otpStep').classList.add('show');
+  document.getElementById('otpPh').textContent = currentPhone;
+  document.getElementById('d0').focus();
+  toast(`رمز التحقق: ${currentOTP}  (تجريبي)`);
+}
+
+function nxt(el, idx) {
+  el.value = el.value.replace(/\D/g, '');
+  if (el.value && idx < 3) document.getElementById('d' + (idx + 1)).focus();
+}
+
+function verifyOTP() {
+  const entered = ['d0', 'd1', 'd2', 'd3'].map(id => document.getElementById(id).value).join('');
+  if (entered === currentOTP) {
+    toast('تم الدخول بنجاح ✓');
+    setTimeout(() => {
+      document.getElementById('authCard').style.display = 'none';
+      document.getElementById('dashWrap').style.display = 'block';
+      document.getElementById('dashPh').textContent = currentPhone;
+      document.getElementById('authLink').textContent = 'حسابي';
+    }, 600);
+  } else {
+    toast('رمز خاطئ — حاول مجدداً', 'err');
+    ['d0', 'd1', 'd2', 'd3'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('d0').focus();
+  }
+}
+
+function resend() {
+  currentOTP = String(Math.floor(1000 + Math.random() * 9000));
+  toast(`رمز جديد: ${currentOTP}  (تجريبي)`);
+}
+
+function logout() {
+  document.getElementById('authCard').style.display = 'block';
+  document.getElementById('dashWrap').style.display = 'none';
+  document.getElementById('phoneStep').style.display = 'block';
+  document.getElementById('otpStep').classList.remove('show');
+  document.getElementById('phoneIn').value = '';
+  ['d0', 'd1', 'd2', 'd3'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('authLink').textContent = 'تسجيل الدخول';
+  toast('تم تسجيل الخروج');
+}
+
+/* ── Toast ── */
+let toastTimer;
+function toast(msg, type = 'ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className   = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+}
+
+  </script>
+</body>
+</html>
